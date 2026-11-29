@@ -2,17 +2,15 @@
 
 declare(strict_types=1);
 
-class Shape
-{
-    private string $color;
-    private int $x;
-    private int $y;
+namespace Figma;
 
-    public function __construct(string $color, int $x, int $y)
-    {
-        $this->color = $color;
-        $this->x = $x;
-        $this->y = $y;
+abstract class Shape implements iShape
+{
+    public function __construct(
+        protected string $color,
+        protected int $x,
+        protected int $y
+    ) {
     }
 
     public function getColor(): string
@@ -44,4 +42,6 @@ class Shape
     {
         $this->y = $y;
     }
+
+    abstract public function draw(): string;
 }
